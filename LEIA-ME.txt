@@ -1,0 +1,26 @@
+COMO GERAR O .EXE (sem PC, só pelo celular)
+1. Crie conta grátis em github.com e um repositório novo.
+2. "Add file > Upload files": envie TUDO desta pasta (Program.cs, Ed.cs, UnityEditor.csproj
+   e .github/workflows/build.yml). Se a pasta .github não subir, crie o arquivo
+   .github/workflows/build.yml pelo botão "Create new file" e cole o conteúdo.
+3. Aba "Actions": o build roda sozinho (~2 min). Baixe o artefato "UnityEditor-exe".
+4. Coloque UnityEditor.exe na pasta do Winlator. Precisa de .NET 4.8 ou Wine Mono no container.
+
+ABRIR
+- .unity3d / .bundle (UnityFS, Unity 5.3 em diante) com qualquer compressão: nenhuma, LZ4, LZ4HC, LZMA.
+- .assets avulso. Não abre bundles criptografados nem formatos muito antigos (UnityWeb/UnityRaw).
+
+SUBSTITUIR (selecione o objeto e toque em Substituir)
+- Texture2D: PNG/JPG. Vira RGBA32 sem mipmaps, qualquer tamanho.
+- Sprite: PNG/JPG. Redesenha só a área do sprite dentro da textura dele.
+- Mesh: arquivo .obj (posição, normal, UV). Perde ossos e blendshapes.
+- AudioClip: WAV PCM 16-bit mono/estéreo (8000 a 48000 Hz). Vira FSB5 PCM.
+- TextAsset e qualquer outro objeto: arquivo/bytes brutos.
+- Arquivo interno (CAB, .resS): troca o arquivo inteiro.
+
+LIMITES
+- Substituir por tipo exige TypeTree dentro do arquivo (bundles normais têm; builds de jogo
+  costumam remover). Sem TypeTree só dá para trocar bytes brutos. Serializado versão 16+ (Unity 5.5+).
+- Prévia: Texture2D e Sprite (RGBA32/RGB24/ARGB32/BGRA32/Alpha8/DXT1/DXT5). Mesh e AudioClip só
+  mostram informações. Prévia 3D ainda não existe.
+- Código não testado em Windows: se o Actions der erro, mande a mensagem.
